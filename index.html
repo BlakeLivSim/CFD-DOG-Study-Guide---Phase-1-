@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>CFD DOG Study Guide</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Helvetica Neue',sans-serif;
+background:#0f0f1a;color:#e8e8f0;-webkit-text-size-adjust:100%}
+body{display:flex;flex-direction:column}
+.hd{background:linear-gradient(135deg,#c41e3a,#8b1528);padding:16px 20px;display:flex;align-items:center;gap:14px;flex-shrink:0}
+.hd-b{width:44px;height:44px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px}
+.hd-i{flex:1}.hd-t{font-size:17px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
+.hd-s{font-size:11px;opacity:.8;margin-top:2px}.hd-r{text-align:right}
+.hd-n{font-size:26px;font-weight:700;color:#d4a745;line-height:1}
+.hd-l{font-size:9px;text-transform:uppercase;letter-spacing:1px;opacity:.7}
+.mn{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:80px}
+.pg{display:none}.pg.on{display:block}
+.ht{padding:20px 16px 8px;text-align:center}
+.ht h2{font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px}
+.ht p{font-size:12px;color:#9999b3;margin-top:4px}
+.sg{padding:12px 16px;display:flex;flex-direction:column;gap:10px}
+.cd{background:#1a1a2e;border-radius:12px;padding:16px;display:flex;align-items:center;gap:14px;
+border:1px solid rgba(255,255,255,.06);position:relative;overflow:hidden;cursor:pointer}
+.cd:active{opacity:.85}.cd-br{position:absolute;left:0;top:0;bottom:0;width:4px}
+.cd-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cd-tx{flex:1}.cd-nm{font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.cd-ds{font-size:11px;color:#9999b3;margin-top:3px}.cd-ct{font-size:12px;color:#9999b3;flex-shrink:0}
+.cd-ar{color:#9999b3;font-size:18px;margin-left:4px}
+.qh{padding:14px 20px 10px;display:flex;align-items:center;gap:12px}
+.qbk{width:36px;height:36px;border-radius:50%;background:#1a1a2e;border:none;color:#e8e8f0;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer;-webkit-appearance:none}
+.qpw{flex:1}.qpt{font-size:11px;color:#9999b3;margin-bottom:5px;display:flex;justify-content:space-between}
+.qpb{height:6px;background:#1a1a2e;border-radius:3px;overflow:hidden}
+.qpf{height:100%;background:linear-gradient(90deg,#c41e3a,#ff6b35);border-radius:3px;transition:width .3s}
+.qcd{margin:6px 16px;background:#1a1a2e;border-radius:12px;padding:18px;border:1px solid rgba(255,255,255,.06)}
+.qtg{font-size:11px;color:#ff6b35;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.qtx{font-size:15px;line-height:1.5;font-weight:500}
+.os{padding:6px 16px;display:flex;flex-direction:column;gap:8px}
+.op{background:#1a1a2e;border:2px solid rgba(255,255,255,.08);border-radius:12px;padding:14px 16px;
+display:flex;align-items:flex-start;gap:12px;cursor:pointer;-webkit-user-select:none;transition:all .15s}
+.op:active{transform:scale(.98)}.op-l{width:28px;height:28px;border-radius:50%;background:#252542;
+display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;transition:all .15s}
+.op-t{font-size:14px;line-height:1.45;padding-top:3px}
+.op.ok{border-color:#2ecc71;background:rgba(46,204,113,.1)}.op.ok .op-l{background:#2ecc71;color:#fff}
+.op.no{border-color:#e74c3c;background:rgba(231,76,60,.1)}.op.no .op-l{background:#e74c3c;color:#fff}
+.op.ds{pointer-events:none}
+.ex{margin:10px 16px;background:#252542;border-radius:12px;padding:14px;border-left:4px solid #d4a745;display:none}
+.ex.on{display:block}.ex-h{font-size:12px;color:#d4a745;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
+.ex-t{font-size:13px;line-height:1.5;color:#9999b3}
+.ab{padding:14px 16px;display:none}.ab.on{display:block}
+.bt{width:100%;padding:16px;border:none;border-radius:12px;font-size:15px;font-weight:700;
+letter-spacing:1px;text-transform:uppercase;cursor:pointer;-webkit-appearance:none}
+.bt:active{opacity:.85}.bt1{background:linear-gradient(135deg,#c41e3a,#8b1528);color:#fff}
+.bt2{background:#252542;color:#e8e8f0;border:1px solid rgba(255,255,255,.1)}
+.rc{width:140px;height:140px;border-radius:50%;margin:20px auto;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.rc svg{position:absolute;top:0;left:0;transform:rotate(-90deg);-webkit-transform:rotate(-90deg)}
+.rp{font-size:42px;font-weight:700;line-height:1}.rl{font-size:11px;color:#9999b3;text-transform:uppercase;letter-spacing:1px}
+.rm{font-size:20px;font-weight:700;margin:16px 0 8px;text-transform:uppercase;letter-spacing:1px}
+.rd{font-size:14px;color:#9999b3;margin-bottom:24px}
+.rs{display:flex;gap:12px;margin-bottom:24px;padding:0 20px}
+.sb{flex:1;background:#1a1a2e;border-radius:12px;padding:14px 8px;text-align:center}
+.sbn{font-size:24px;font-weight:700}.sbl{font-size:10px;color:#9999b3;text-transform:uppercase;margin-top:2px}
+.ra{display:flex;flex-direction:column;gap:10px;padding:0 20px}
+.res{padding:20px;text-align:center}
+.nv{position:fixed;bottom:0;left:0;right:0;background:#1a1a2e;border-top:1px solid rgba(255,255,255,.06);display:flex;padding:8px 0;z-index:10}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;cursor:pointer;color:#9999b3}
+.ni.on{color:#c41e3a}.ni-i{font-size:20px;line-height:1}.ni-l{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.stc{padding:16px}.sto{background:#1a1a2e;border-radius:12px;padding:20px;margin-bottom:16px;text-align:center;border:1px solid rgba(255,255,255,.06)}
+.sto-t{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:#9999b3;margin-bottom:8px}
+.sto-p{font-size:48px;font-weight:700;color:#d4a745}.sto-s{font-size:13px;color:#9999b3;margin-top:4px}
+</style>
+</head>
+<body>
+
+<div class="hd">
+<div class="hd-b">🔥</div>
+<div class="hd-i"><div class="hd-t">CFD DOG Study Guide</div><div class="hd-s">City of Clermont Fire Department</div></div>
+<div class="hd-r"><div class="hd-n" id="hs">0%</div><div class="hd-l">Overall</div></div>
+</div>
+
+<div class="mn" id="mn">
+
+<!-- HOME - HARDCODED HTML, NO JS NEEDED -->
+<div class="pg on" id="p0">
+<div class="ht"><h2>Phase One - Study Sections</h2><p>Select a section or take the full exam</p></div>
+<div class="sg">
+<div class="cd" onclick="go('100')">
+<div class="cd-br" style="background:#c41e3a"></div>
+<div class="cd-ic" style="background:rgba(196,30,58,.2);color:#c41e3a">&#9881;</div>
+<div class="cd-tx"><div class="cd-nm">100 - Administration</div><div class="cd-ds">Conduct, scheduling, discipline, leave, trades</div></div>
+<div class="cd-ct">18Q</div><div class="cd-ar">&#8250;</div>
+</div>
+<div class="cd" onclick="go('200')">
+<div class="cd-br" style="background:#ff6b35"></div>
+<div class="cd-ic" style="background:rgba(255,107,53,.2);color:#ff6b35">&#127968;</div>
+<div class="cd-tx"><div class="cd-nm">200 - Operations / Station Life</div><div class="cd-ds">Equipment, uniforms, daily ops, phones, social media</div></div>
+<div class="cd-ct">19Q</div><div class="cd-ar">&#8250;</div>
+</div>
+<div class="cd" onclick="go('300')">
+<div class="cd-br" style="background:#e74c3c"></div>
+<div class="cd-ic" style="background:rgba(231,76,60,.2);color:#e74c3c">&#128293;</div>
+<div class="cd-tx"><div class="cd-nm">300 - Emergency Operations</div><div class="cd-ds">Fireground, MAYDAY, structure fires, alarms, MVAs</div></div>
+<div class="cd-ct">20Q</div><div class="cd-ar">&#8250;</div>
+</div>
+<div class="cd" onclick="go('500')">
+<div class="cd-br" style="background:#3498db"></div>
+<div class="cd-ic" style="background:rgba(52,152,219,.2);color:#3498db">&#128203;</div>
+<div class="cd-tx"><div class="cd-nm">500 - Accountability</div><div class="cd-ds">Personnel Accountability System (PAS/PASSPORT)</div></div>
+<div class="cd-ct">13Q</div><div class="cd-ar">&#8250;</div>
+</div>
+<div class="cd" onclick="go('700')">
+<div class="cd-br" style="background:#d4a745"></div>
+<div class="cd-ic" style="background:rgba(212,167,69,.2);color:#d4a745">&#128737;</div>
+<div class="cd-tx"><div class="cd-nm">700 - Protective Equipment</div><div class="cd-ds">PPE, SCBA, bunker gear care and inspection</div></div>
+<div class="cd-ct">12Q</div><div class="cd-ar">&#8250;</div>
+</div>
+<div class="cd" onclick="go('all')" style="margin-top:8px">
+<div class="cd-br" style="background:linear-gradient(180deg,#c41e3a,#ff6b35,#e74c3c,#3498db,#d4a745)"></div>
+<div class="cd-ic" style="background:rgba(255,255,255,.1)">&#127919;</div>
+<div class="cd-tx"><div class="cd-nm">Full Exam - All Sections</div><div class="cd-ds">Random mix from all 82 questions</div></div>
+<div class="cd-ct">82Q</div><div class="cd-ar">&#8250;</div>
+</div>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div class="pg" id="p1">
+<div class="qh">
+<button class="qbk" onclick="goH()">&#8592;</button>
+<div class="qpw"><div class="qpt"><span id="qn"></span><span id="qs"></span></div><div class="qpb"><div class="qpf" id="qb"></div></div></div>
+</div>
+<div id="qA"></div>
+<div id="oA" class="os"></div>
+<div class="ex" id="eA"><div class="ex-h">Reference</div><div class="ex-t" id="eT"></div></div>
+<div class="ab" id="aB"><button class="bt bt1" id="nB" onclick="nx()">Next Question</button></div>
+</div>
+
+<!-- RESULTS -->
+<div class="pg" id="p2"><div class="res" id="rA"></div></div>
+
+<!-- STATS -->
+<div class="pg" id="p3"><div class="stc" id="stC"></div></div>
+</div>
+
+<nav class="nv">
+<div class="ni on" id="n0" onclick="nt(0)"><div class="ni-i">&#128203;</div><div class="ni-l">Study</div></div>
+<div class="ni" id="n1" onclick="nt(1)"><div class="ni-i">&#128202;</div><div class="ni-l">Stats</div></div>
+</nav>
+
+<script>
+var D = {
+"100":{n:"100 - Administration",q:[
+{q:"When must shift personnel report for duty?",a:["On or before 0800 hours","On or before 0700 hours","On or before 0730 hours","On or before 0900 hours"],c:0,r:"100.14"},
+{q:"When must the on-duty Battalion Chief arise from their bunk each morning?",a:["No later than 0615","No later than 0630","No later than 0700","No later than 0600"],c:0,r:"100.14"},
+{q:"How many hours prior to duty must personnel abstain from alcohol?",a:["Eight hours","Six hours","Twelve hours","Four hours"],c:0,r:"100.14"},
+{q:"For 24/48 shift personnel, leave requests must be submitted by what time and how far in advance?",a:["By 1200 (noon), minimum two shifts prior","By 1700, 48 hours in advance","By 0800, one week in advance","By 1200, 72 hours in advance"],c:0,r:"100.16"},
+{q:"Maximum members approved off on any given shift (more than 72 hrs in advance)?",a:["Seven (7)","Five (5)","Ten (10)","Eight (8)"],c:0,r:"100.16"},
+{q:"For 24-hour employees, overtime is based on what cycle with hours over what amount?",a:["21-day cycle, over 159 hours","14-day cycle, over 112 hours","28-day cycle, over 212 hours","7-day cycle, over 40 hours"],c:0,r:"100.17"},
+{q:"Personnel shall not work more than how many consecutive hours without BC approval?",a:["48 hours","36 hours","72 hours","24 hours"],c:0,r:"100.17"},
+{q:"How much rest required before and after a 48-hour shift?",a:["At least 8 hours","At least 12 hours","At least 6 hours","At least 4 hours"],c:0,r:"100.17"},
+{q:"A Time Trade must be submitted no later than when?",a:["Noon, two shifts before the shift requested","0800, one shift before","1700, the day prior","Noon, three shifts before"],c:0,r:"100.18"},
+{q:"Time Trades must be:",a:["Rank for rank, certification for certification","Any rank can trade with any rank","Only within the same station","Only between the same shift"],c:0,r:"100.18"},
+{q:"When may probationary employees begin using time trades?",a:["After 90 days of employment","After 6 months","After completing probation","Immediately upon hire"],c:0,r:"100.18"},
+{q:"Disciplinary actions within how many years may be considered for promotion?",a:["Two years","One year","Three years","Five years"],c:0,r:"100.20"},
+{q:"Which is NOT a type of formal discipline in DOG 100.20?",a:["Verbal warning","Written reprimand","Suspension","Termination"],c:0,r:"100.20"},
+{q:"Within how many hours of arrest must a member notify the BC, Asst Chief, or Fire Chief?",a:["24 hours","12 hours","48 hours","Immediately"],c:0,r:"100.30"},
+{q:"Which is a prohibited activity on duty per DOG 100.03?",a:["All of these","Smoking in public view in uniform","Fighting or horseplay","Reporting under the influence"],c:0,r:"100.03"},
+{q:"Department/City property shall not be used for:",a:["Personal needs or by unauthorized persons","Training during non-business hours","Community service events","Off-duty physical training"],c:0,r:"100.03"},
+{q:"What is the shift rotation schedule?",a:["24 on, 48 off","24 on, 24 off","48 on, 96 off","12 on, 12 off"],c:0,r:"100.14"},
+{q:"When can shift personnel occupy their bunks?",a:["After 1800 unless directed otherwise","Anytime not on a call","After 2000 only","Only between 2200-0600"],c:0,r:"100.14"}
+]},
+"200":{n:"200 - Operations",q:[
+{q:"Personally owned safety equipment must be approved by?",a:["Asst Chief of Ops or Fire Chief","Station Company Officer","Safety Officer","Any Chief Officer"],c:0,r:"200.02"},
+{q:"How many short sleeve T-shirts issued to new members?",a:["6","4","3","5"],c:0,r:"200.04"},
+{q:"What collar brass does a Battalion Chief wear?",a:["3 Gold Bugles","2 Gold Bugles","4 Gold Bugles","1 Gold Bugle"],c:0,r:"200.04"},
+{q:"Officer name tags (LT and above) are what color?",a:["Gold","Silver","White","Black"],c:0,r:"200.04"},
+{q:"Facial hair under the lower lip (beards, goatees) is:",a:["Prohibited","Allowed if trimmed","Allowed if no SCBA issue","Admin only"],c:0,r:"200.04"},
+{q:"Mustaches must not:",a:["Come between sealing surfaces of respiratory face piece","Extend below the lip","Be visible from 10 feet","Be longer than 1 inch"],c:0,r:"200.04"},
+{q:"Cell phones shall NOT be used as what on emergency scenes?",a:["Primary mode of communication","Secondary mode of communication","Camera device","GPS device"],c:0,r:"200.21"},
+{q:"Helmet cameras are:",a:["Expressly prohibited","Allowed with BC approval","Training only","Required on structure fires"],c:0,r:"200.21"},
+{q:"Personnel are prohibited from phone use while:",a:["Driving or on an emergency incident","Eating meals","During PT","In the bay area"],c:0,r:"200.21"},
+{q:"Department phones answered with:",a:["Clermont Fire Department and personnel name","CFD how may I help you","Station number this is name","Fire Department"],c:0,r:"200.21"},
+{q:"What is prohibited on social media without Fire Chief approval?",a:["Using CFD name, logo, or identity","Having a personal account","Posting off-duty photos","Following CFD accounts"],c:0,r:"200.27"},
+{q:"Apparatus inventory documented daily on what system?",a:["PSTrax","PowerDMS","Aladtec","First Arriving"],c:0,r:"200.11"},
+{q:"Marine units run on the lake minimum schedule?",a:["Last Monday of every month","Every week","First Monday of every month","Every two weeks"],c:0,r:"200.11"},
+{q:"Max time dining out in public?",a:["One hour","30 minutes","45 minutes","Two hours"],c:0,r:"200.11"},
+{q:"Ground ladders cleaned and lubed schedule?",a:["Last Monday of every month","Weekly","Bi-annually","Quarterly"],c:0,r:"200.11"},
+{q:"Apparatus waxed when?",a:["First detail day in April and October","Monthly","Quarterly","January and July"],c:0,r:"200.11"},
+{q:"Engineer/FF T-shirt color for Class C/D?",a:["Grey","White","Navy blue","Black"],c:0,r:"200.04"},
+{q:"Fire/Special Ops FTO T-shirt color?",a:["Red","White","Grey","Navy blue"],c:0,r:"200.04"},
+{q:"Fire pole landing area shall be kept:",a:["Free of any items at all times","Clear during business hours","Free of large items","Clear except safety mats"],c:0,r:"200.11"}
+]},
+"300":{n:"300 - Emergency Ops",q:[
+{q:"Three Command Priorities in order?",a:["Life Safety, Fire Control, Property Conservation","Fire Control, Life Safety, Property Conservation","Life Safety, Property Conservation, Fire Control","Rescue, Suppression, Overhaul"],c:0,r:"300.01"},
+{q:"First arriving Officer initial radio report has how many parts?",a:["Four","Three","Five","Two"],c:0,r:"300.01"},
+{q:"What is a Transitional Attack?",a:["Apply water exterior then move interior","Switch offensive to defensive","Two-line attack different entries","Deck gun then handlines"],c:0,r:"300.01"},
+{q:"In Defensive Mode, who must approve building entry?",a:["Command","Safety Officer","Division Supervisor","Any Chief Officer"],c:0,r:"300.01"},
+{q:"Preferred span of control?",a:["3 to 7, preferred 5","1 to 5, preferred 3","5 to 10, preferred 7","2 to 8, preferred 4"],c:0,r:"300.01"},
+{q:"Division designations for building sides:",a:["Alpha, Bravo, Charlie, Delta","North, South, East, West","Front, Left, Rear, Right","1, 2, 3, 4"],c:0,r:"300.01"},
+{q:"Firefighter needing emergency assistance declares:",a:["MAYDAY MAYDAY MAYDAY","EMERGENCY EMERGENCY","CODE RED CODE RED","HELP HELP HELP"],c:0,r:"300.02"},
+{q:"The 3 Ws for a MAYDAY:",a:["Who, What, Where","When, Where, Why","Who, What, When","What, Where, Which"],c:0,r:"300.02"},
+{q:"If unable to speak during MAYDAY:",a:["Activate emergency radio button","Sound PASS continuously","Break a window","Flash flashlight at ceiling"],c:0,r:"300.02"},
+{q:"Who oversees rescue of a down firefighter?",a:["RIT Chief","Incident Commander","Safety Officer","Operations Officer"],c:0,r:"300.02"},
+{q:"LUNAR stands for:",a:["Location, Unit, Name, Assignment, Resources needed","Last area, Unit, Name, Action, Rescue","Location, Unit, Need, Assignment, Radio","Last seen, Unit, Name, Area, Response"],c:0,r:"300.02"},
+{q:"After MAYDAY mitigated, Command does what first?",a:["PAR check all units and personnel","Resume fire attack","Send crews to rehab","Request second alarm"],c:0,r:"300.02"},
+{q:"First arriving CO at residential fire does what first?",a:["Scene size up and 360","Deploy attack line","Establish water supply","Establish Command"],c:0,r:"300.03"},
+{q:"Benchmark when water on fire:",a:["Fire Knocked Down","Fire Under Control","Water Applied","Fire Darkened"],c:0,r:"300.01"},
+{q:"VEIS stands for:",a:["Vent, Enter, Isolate, Search","Ventilate, Evacuate, Investigate, Secure","Visual, Entry, Interior, Search","Vent, Extinguish, Investigate, Salvage"],c:0,r:"300.01"},
+{q:"Residential fire alarm response:",a:["Single Engine Company","Engine and Truck","Full structure fire response","Two Engines"],c:0,r:"300.09"},
+{q:"Commercial fire alarm response:",a:["1 Engine and 1 Truck","2 Engines and 1 Truck","Single Engine","Full first alarm"],c:0,r:"300.09"},
+{q:"Key-holder arrival time at commercial alarm:",a:["30 min - notify Prevention if not","15 min - notify BC","1 hour - reset and clear","45 min - force entry"],c:0,r:"300.09"},
+{q:"First engine at MVA priority after size-up:",a:["Release tire air, secure hazards - priority vehicle power","Begin extrication","Set up helicopter LZ","Establish water supply"],c:0,r:"300.12"},
+{q:"Second engine at structure fire should:",a:["Water supply, 2-out, secondary egress, utilities","Third attack line","Report to Command Post","Salvage and overhaul"],c:0,r:"300.03"}
+]},
+"500":{n:"500 - Accountability",q:[
+{q:"IDLH atmosphere minimum crew size:",a:["Two people with portable radio","Three people","Four people","One with radio contact"],c:0,r:"500.16"},
+{q:"Chief Officer PAS name tag color:",a:["White","Red","Blue","Gold"],c:0,r:"500.16"},
+{q:"Captain/Lieutenant PAS tag color:",a:["Red","White","Blue","Orange"],c:0,r:"500.16"},
+{q:"Firefighter PAS tag color:",a:["Blue","Red","White","Black"],c:0,r:"500.16"},
+{q:"Off-duty name tag storage:",a:["Under helmet brims","In locker","On apparatus carrier","In gear bag"],c:0,r:"500.16"},
+{q:"Driver/Operator tag positioned how on passport?",a:["Upside down","Right side up","Sideways","At the bottom"],c:0,r:"500.16"},
+{q:"Why is Driver/Operator tag upside down?",a:["Identify personnel outside IDLH area","Error-checking","Indicates role","Traditional practice"],c:0,r:"500.16"},
+{q:"Red helmet passport indicates:",a:["Truck Company","Engine Company","Rescue Company","Squad Company"],c:0,r:"500.16"},
+{q:"Black helmet passport indicates:",a:["Engine Company","Truck Company","Rescue Company","Chief Officer"],c:0,r:"500.16"},
+{q:"Returning to service, retrieve passports from:",a:["Command Post","Their apparatus","Staging area","Accountability sector"],c:0,r:"500.16"},
+{q:"Freelancing on emergency scene is:",a:["Serious safety violation","Acceptable for experienced FFs","Minor infraction","Only issue if injury occurs"],c:0,r:"500.16"},
+{q:"Before IDLH entry officer must advise:",a:["Making entry and number of personnel","Expected duration","Air supply level","Assigned division"],c:0,r:"500.16"},
+{q:"MAYDAY declared when FF unaccounted during PAR after:",a:["Three attempts","Two attempts","One attempt","Five attempts"],c:0,r:"500.16"}
+]},
+"700":{n:"700 - Protective Equipment",q:[
+{q:"SCBA required in all EXCEPT:",a:["Outdoor patient care no hazardous atmosphere","Known hazardous atmosphere","Structure fires including overhaul","Potential hazmat incident"],c:0,r:"700.08"},
+{q:"SCBA cylinders changed if below:",a:["4000 PSI","4500 PSI","3000 PSI","2216 PSI"],c:0,r:"700.08"},
+{q:"Max difference cylinder gauge vs air pack gauge:",a:["100 PSI","200 PSI","50 PSI","500 PSI"],c:0,r:"700.08"},
+{q:"SCBA fit-test frequency:",a:["Upon hire and annually","Every two years","Only when hired","Every six months"],c:0,r:"700.08"},
+{q:"Weight change requiring new fit test:",a:["Greater than 20 pounds","Greater than 10 pounds","Greater than 30 pounds","Greater than 15 pounds"],c:0,r:"700.08"},
+{q:"Minimum bunker gear cleaning frequency:",a:["Twice per year","Once per year","Monthly","Quarterly"],c:0,r:"700.08"},
+{q:"Never use when cleaning bunker gear:",a:["Chlorine bleach","Hot water","Liquid detergent","Oxygenated bleach"],c:0,r:"700.08"},
+{q:"How to dry bunker gear:",a:["Hung in dry shaded area - NOT sunlight","Commercial dryer high heat","Flat in direct sunlight","Heated gear dryer 2 hours"],c:0,r:"700.08"},
+{q:"Hearing protection required when noise exceeds:",a:["90 dBA","85 dBA","100 dBA","80 dBA"],c:0,r:"700.08"},
+{q:"Reflective vests vs bunker gear:",a:["Vests never replace bunker gear","Vests can replace at minor MVAs","IC can approve vests over gear","Vests replace for traffic control"],c:0,r:"700.08"},
+{q:"Who inspects additional/RIT SCBA packs?",a:["Driver/Operator of apparatus","Company Officer","Safety Officer","Last person who used it"],c:0,r:"700.08"},
+{q:"FL statute: compensation reduced by what % for refusing safety equipment?",a:["25 percent","50 percent","10 percent","15 percent"],c:0,r:"700.08"}
+]}
+};
+
+var S={sc:{},tc:0,ta:0};
+try{var _x=localStorage.getItem("cfd3");if(_x)S=JSON.parse(_x)}catch(e){}
+function sv(){try{localStorage.setItem("cfd3",JSON.stringify(S))}catch(e){}}
+function uH(){var p=S.ta?Math.round(S.tc/S.ta*100):0;document.getElementById("hs").textContent=p+"%"}
+
+var CQ,CI,AN;
+
+function shuf(a){var b=a.slice(0);for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}return b}
+
+function sp(id){var p=document.querySelectorAll(".pg");for(var i=0;i<p.length;i++)p[i].className="pg";document.getElementById(id).className="pg on";document.getElementById("mn").scrollTop=0}
+function goH(){sp("p0")}
+function nt(n){var ni=document.querySelectorAll(".ni");for(var i=0;i<ni.length;i++)ni[i].className="ni";ni[n].className="ni on";if(n===0)sp("p0");if(n===1){sp("p3");rSt()}}
+
+function go(sec){
+var qs=[];
+if(sec==="all"){var ks=Object.keys(D);for(var k=0;k<ks.length;k++){var s=D[ks[k]];for(var i=0;i<s.q.length;i++){var x={q:s.q[i].q,a:s.q[i].a,c:s.q[i].c,r:s.q[i].r,sn:s.n};qs.push(x)}};qs=shuf(qs).slice(0,30)}
+else{var s=D[sec];for(var i=0;i<s.q.length;i++){var x={q:s.q[i].q,a:s.q[i].a,c:s.q[i].c,r:s.q[i].r,sn:s.n};qs.push(x)};qs=shuf(qs).slice(0,15)}
+for(var i=0;i<qs.length;i++){var ops=[];for(var j=0;j<qs[i].a.length;j++)ops.push({t:qs[i].a[j],ok:j===qs[i].c});ops=shuf(ops);qs[i].so=ops;for(var j=0;j<ops.length;j++)if(ops[j].ok)qs[i].ci=j}
+CQ={s:sec,qs:qs,sc:0};CI=0;sp("p1");rQ()
+}
+
+function rQ(){
+var q=CQ.qs[CI];AN=false;
+document.getElementById("qn").textContent="Question "+(CI+1)+" of "+CQ.qs.length;
+document.getElementById("qs").textContent=q.sn;
+document.getElementById("qb").style.width=Math.round(CI/CQ.qs.length*100)+"%";
+document.getElementById("qA").innerHTML='<div class="qcd"><div class="qtg">DOG '+q.r+'</div><div class="qtx">'+q.q+'</div></div>';
+var L=["A","B","C","D"],h="";
+for(var i=0;i<q.so.length;i++)h+='<div class="op" onclick="sl('+i+')"><div class="op-l">'+L[i]+'</div><div class="op-t">'+q.so[i].t+'</div></div>';
+document.getElementById("oA").innerHTML=h;
+document.getElementById("eA").className="ex";
+document.getElementById("aB").className="ab"
+}
+
+var _ac=null;
+function _ga(){if(!_ac){try{_ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return null}};try{if(_ac&&_ac.state==="suspended")_ac.resume()}catch(e){};return _ac}
+function sOK(){var c=_ga();if(!c)return;try{var g=c.createGain();g.connect(c.destination);g.gain.value=.3;g.gain.exponentialRampToValueAtTime(.01,c.currentTime+.4);var o=c.createOscillator();o.type="sine";o.frequency.setValueAtTime(523,c.currentTime);o.frequency.setValueAtTime(659,c.currentTime+.1);o.frequency.setValueAtTime(784,c.currentTime+.2);o.connect(g);o.start(c.currentTime);o.stop(c.currentTime+.4)}catch(e){}}
+function sNO(){var c=_ga();if(!c)return;try{var g=c.createGain();g.connect(c.destination);g.gain.value=.6;g.gain.exponentialRampToValueAtTime(.01,c.currentTime+.6);var o=c.createOscillator();o.type="sawtooth";o.frequency.setValueAtTime(150,c.currentTime);o.frequency.linearRampToValueAtTime(80,c.currentTime+.5);o.connect(g);var o2=c.createOscillator();o2.type="square";o2.frequency.setValueAtTime(180,c.currentTime);o2.frequency.linearRampToValueAtTime(60,c.currentTime+.5);o2.connect(g);o.start(c.currentTime);o2.start(c.currentTime);o.stop(c.currentTime+.6);o2.stop(c.currentTime+.6)}catch(e){}}
+
+function sl(idx){
+if(AN)return;AN=true;
+var q=CQ.qs[CI],cor=q.ci,ok=idx===cor;
+var ops=document.querySelectorAll(".op");
+for(var i=0;i<ops.length;i++){ops[i].className="op ds";if(i===cor)ops[i].className="op ds ok";if(i===idx&&!ok)ops[i].className="op ds no"}
+if(ok){CQ.sc++;sOK()}else{sNO()}
+var dk=q.r.split(".")[0];if(!S.sc[dk])S.sc[dk]={c:0,a:0};S.sc[dk].a++;if(ok)S.sc[dk].c++;S.ta++;if(ok)S.tc++;sv();uH();
+document.getElementById("eT").textContent="DOG "+q.r+" - Correct: "+q.so[cor].t;
+document.getElementById("eA").className="ex on";
+document.getElementById("aB").className="ab on";
+document.getElementById("nB").textContent=CI<CQ.qs.length-1?"Next Question":"See Results"
+}
+
+function nx(){CI++;if(CI>=CQ.qs.length)sR();else{rQ();document.getElementById("mn").scrollTop=0}}
+
+function sR(){
+var t=CQ.qs.length,s=CQ.sc,p=Math.round(s/t*100),w=t-s;
+var m,cl;if(p>=90){m="Outstanding!";cl="#2ecc71"}else if(p>=75){m="Good Work!";cl="#d4a745"}else if(p>=60){m="Keep Studying";cl="#ff6b35"}else{m="Needs Improvement";cl="#e74c3c"}
+var ci=2*3.14159*60,of2=ci-(p/100)*ci;
+var h='<div class="rc"><svg width="140" height="140"><circle cx="70" cy="70" r="60" stroke="#252542" stroke-width="10" fill="none"/><circle cx="70" cy="70" r="60" stroke="'+cl+'" stroke-width="10" fill="none" stroke-dasharray="'+ci+'" stroke-dashoffset="'+of2+'" stroke-linecap="round"/></svg><div class="rp" style="color:'+cl+'">'+p+'%</div><div class="rl">Score</div></div>';
+h+='<div class="rm" style="color:'+cl+'">'+m+'</div><div class="rd">'+s+' correct out of '+t+'</div>';
+h+='<div class="rs"><div class="sb"><div class="sbn" style="color:#2ecc71">'+s+'</div><div class="sbl">Correct</div></div><div class="sb"><div class="sbn" style="color:#e74c3c">'+w+'</div><div class="sbl">Wrong</div></div></div>';
+h+='<div class="ra"><button class="bt bt1" onclick="go(\''+CQ.s+'\')">Try Again</button><button class="bt bt2" onclick="nt(0)">Back to Sections</button></div>';
+document.getElementById("rA").innerHTML=h;sp("p2")
+}
+
+function rSt(){
+var ks=Object.keys(D),h="",op=S.ta?Math.round(S.tc/S.ta*100):0;
+h+='<div class="sto"><div class="sto-t">Overall Performance</div><div class="sto-p">'+op+'%</div><div class="sto-s">'+S.tc+' correct of '+S.ta+' answered</div></div>';
+var cs={"100":"#c41e3a","200":"#ff6b35","300":"#e74c3c","500":"#3498db","700":"#d4a745"};
+for(var k=0;k<ks.length;k++){var key=ks[k],sc=S.sc[key]||{c:0,a:0},p=sc.a?Math.round(sc.c/sc.a*100):0,c=cs[key]||"#999";
+h+='<div style="background:#1a1a2e;border-radius:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;border:1px solid rgba(255,255,255,.06);margin-bottom:8px"><div style="flex:1;font-size:13px;font-weight:700;text-transform:uppercase">'+D[key].n+'</div><div style="width:80px;height:6px;background:#252542;border-radius:3px;overflow:hidden"><div style="height:100%;width:'+p+'%;background:'+c+';border-radius:3px"></div></div><div style="width:40px;text-align:right;font-weight:700;font-size:14px;color:'+c+'">'+(sc.a?p+"%":"-")+'</div></div>'}
+h+='<div style="margin-top:20px"><button class="bt bt2" onclick="if(confirm(\'Reset all stats?\')){S={sc:{},tc:0,ta:0};sv();uH();rSt()}">Reset Stats</button></div>';
+document.getElementById("stC").innerHTML=h
+}
+
+uH();
+</script>
+</body>
+</html>
